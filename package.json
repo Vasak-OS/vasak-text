@@ -1,7 +1,7 @@
 {
   "name": "vasak-text",
   "private": true,
-  "version": "0.7.6",
+  "version": "0.7.7",
   "type": "module",
   "scripts": {
     "dev": "bunx --bun vite",
@@ -33,14 +33,14 @@
     "@lezer/highlight": "^1.2.5",
     "@tailwindcss/vite": "^4.3.5",
     "@tauri-apps/api": "~2.12.5",
-    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tauri-apps/plugin-dialog": "~2.8.4",
     "@tauri-apps/plugin-shell": "^2.6.0",
     "@vasakgroup/plugin-config-manager": "^2.13.1",
     "@vasakgroup/plugin-vicons": "^2.2.3",
     "@vasakgroup/plugin-vsk-contextual-menu": "^2.0.4",
     "@vasakgroup/plugin-vsk-journal": "^2.0.2",
     "@vasakgroup/tauri-plugin-i18n": "^2.3.2",
-    "@vasakgroup/vue-libvasak": "^2.24.0",
+    "@vasakgroup/vue-libvasak": "^2.24.1",
     "pinia": "^3.0.4",
     "vue": "^3.5.47"
   },
@@ -64,7 +64,8 @@
       "typescript": "La 7 (el compilador reescrito) no trae `typescript/lib/tsc` y vue-tsc 3.3 lo busca ahí: `bun run build` se cae antes de mirar un archivo. Se saca cuando vue-tsc publique una versión que soporte TypeScript 7.",
       "vite": "La 8 cambia rollup por rolldown: es cambiar cómo se empaqueta la ventana y eso no lo verifica ninguna prueba. Va en su propio PR, que abra el editor en una sesión con `--features custom-protocol`. Se saca con ese PR.",
       "@tauri-apps/api": "La 2.13 va con el crate tauri 2.13, que todavía no resuelve: tauri-plugin y tauri-build fijan tauri-utils ~2.10, y el CLI de Tauri corta la compilación si el paquete de npm y el crate no coinciden en major.minor. Se saca cuando salgan los plugins y tauri-build compatibles con tauri 2.13 (cargo update -p tauri --precise 2.13.0 resuelve sin conflicto).",
-      "@tauri-apps/cli": "Va junto con @tauri-apps/api y el crate tauri: la 2.13 espera tauri 2.13. Misma condición de salida."
+      "@tauri-apps/cli": "Va junto con @tauri-apps/api y el crate tauri: la 2.13 espera tauri 2.13. Misma condición de salida.",
+      "@tauri-apps/plugin-dialog": "La 2.9 de npm no tiene crate par: `tauri-plugin-dialog` tope es 2.8.4 y el CLI de Tauri corta `tauri build` si el paquete de npm y el crate no coinciden en major.minor. Fijada en `~2.8.4`. Sale cuando el crate `tauri-plugin-dialog` llegue a 2.9."
     }
   },
   "overrides": {
